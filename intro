@@ -1,0 +1,18 @@
+\chapter{Introduction}
+
+Autonomous Underwater Vehicles (AUVs) are widely used for scientific, industrial, and defense applications, ranging from seabed inspection and mapping to infrastructure monitoring and docking operations. Docking is one of the most challenging maneuvers for AUVs, as it requires precise trajectory tracking, robust disturbance rejection, and safe operation in highly constrained environments.
+
+Traditional control strategies, such as PID or Linear Quadratic Regulators (LQR), often lack the ability to handle non-linear dynamics, actuator constraints, and environmental uncertainties. In contrast, Model Predictive Control (MPC) offers a promising alternative, as it explicitly accounts for system dynamics, input/state constraints, and trajectory optimization in real-time. However, deploying MPC on AUVs remains challenging due to the high computational cost, the nonlinearity of the hydrodynamic models, and the limited prediction horizon imposed by real-time constraints.
+
+The present work addresses these issues by developing and testing an MPC-based navigation framework for AUV docking. The proposed approach combines adaptive linear MPC (LTV-MPC) with CasADi-based optimization to ensure computational feasibility while preserving robustness. To overcome the local-horizon limitation of MPC, the method is integrated with a global path planning algorithm (A*), whose output is smoothed via B-splines and used to guide the AUV during docking.
+
+Several key contributions were achieved during this work:
+\begin{itemize}
+    \item Modular MPC framework adaptable to different dynamical systems.
+    \item A two-stage control formulation for docking with variable weighting strategies.
+    \item Integration of A* planning and spline-based guidance into MPC.
+    \item Robustness analysis against measurement noise and unplanned obstacles.
+    \item Implementation of Extended Kalman Filtering (EKF) for noise compensation.
+\end{itemize}
+
+The report is organized as follows: Chapter 2 reviews the theoretical foundations of AUV navigation, MPC, and path planning methods. Chapter 3 introduces the non-linear dynamic model of the submarine used for simulations. Chapter 4 presents the MPC methodology and implementation details, followed by Chapter 5 which formulates the optimization problem. Chapter 6 describes the integration of A* path planning and spline-based guidance. Chapter 7 discusses robustness enhancements through noise filtering and current modeling. Chapter 8 reports the main experimental results and Chapter 9 concludes the work and outlines future research directions.
